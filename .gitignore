@@ -2,7 +2,11 @@ node_modules/
 build/
 dist/
 coverage/
+test-results/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+.vitest-data/
+.playwright-browsers/

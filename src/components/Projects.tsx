@@ -1,149 +1,106 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Github, X } from 'lucide-react';
 import { projects } from '../data/projects';
-import Tilt from './Tilt';
+import type { PortfolioProject } from '../types/portfolio';
 
-const ProjectCard: React.FC<{ project: any; index: number }> = ({ project, index }) => {
-  const [imageError, setImageError] = React.useState(false);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.2 }}
-    >
-      <Tilt className="group glass rounded-[2.5rem] border border-white/5 hover:border-primary/30 transition-all duration-500">
-        <div className="relative h-72 rounded-t-[2.5rem] overflow-hidden">
-          {!imageError ? (
-            <img 
-              src={project.image} 
-              alt={project.title} 
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              onError={() => setImageError(true)}
-              referrerPolicy="no-referrer"
-            />
-          ) : (
-            <div className="w-full h-full bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center p-10 text-center">
-              <div className="space-y-2">
-                <h4 className="text-xl font-bold text-white/80">{project.title}</h4>
-                <p className="text-xs text-white/40 uppercase tracking-widest">Image coming soon</p>
-              </div>
-            </div>
-          )}
-          <div className="absolute inset-0 bg-linear-to-t from-dark via-dark/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
-          
-          <div className="absolute top-6 right-6 flex gap-3 z-50" style={{ transform: "translateZ(30px)" }}>
-            <a 
-              href={project.codeLink} 
-              target="_blank" 
-              rel="noreferrer"
-              className="p-3 glass rounded-2xl text-white hover:bg-primary hover:text-dark transition-all duration-300 backdrop-blur-xl relative z-50 pointer-events-auto"
-              title="View Code"
-            >
-              <Github size={20} />
-            </a>
-            {project.liveLink !== '#' && (
-              <a 
-                href={project.liveLink} 
-                target="_blank" 
-                rel="noreferrer"
-                className="p-3 glass rounded-2xl text-white hover:bg-secondary hover:text-dark transition-all duration-300 backdrop-blur-xl relative z-50 pointer-events-auto"
-                title="Live Demo"
-              >
-                <ExternalLink size={20} />
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div className="p-10">
-          <div className="mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary/60 block mb-2">
-              {project.subtitle}
-            </span>
-            <h3 className="text-3xl font-bold group-hover:text-primary transition-colors">
-              {project.title}
-            </h3>
-          </div>
-          
-          <p className="text-text-muted leading-relaxed mb-8 line-clamp-3">
-            {project.description}
-          </p>
-          
-          <div className="flex flex-wrap gap-2 mb-10">
-            {project.tech.map((t: string) => (
-              <span key={t} className="px-4 py-1.5 rounded-xl bg-white/5 text-[11px] font-bold uppercase tracking-wider text-white/50 border border-white/5 group-hover:border-primary/20 transition-colors">
-                {t}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex gap-4 relative z-50" style={{ transform: "translateZ(30px)" }}>
-            <a 
-              href={project.codeLink} 
-              target="_blank" 
-              rel="noreferrer"
-              className="flex-1 py-4 glass rounded-2xl text-center text-sm font-bold hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2 border border-white/5 relative z-50 pointer-events-auto"
-            >
-              <Github size={18} />
-              Source Code
-            </a>
-            {project.liveLink !== '#' && (
-              <a 
-                href={project.liveLink} 
-                target="_blank" 
-                rel="noreferrer"
-                className="flex-1 py-4 bg-primary text-dark rounded-2xl text-center text-sm font-bold hover:shadow-[0_10px_30px_rgba(167,139,250,0.4)] transition-all duration-300 flex items-center justify-center gap-2 relative z-50 pointer-events-auto"
-              >
-                <ExternalLink size={18} />
-                Live Preview
-              </a>
-            )}
-          </div>
-        </div>
-      </Tilt>
-    </motion.div>
-  );
+const diagramTitles: Record<PortfolioProject['visualization'], string> = {
+  booking: 'BOOKING FLOW · SYSTEM OVERVIEW',
+  orchestration: 'ORDER PIPELINE · ARCHITECTURE VIEW',
+  chat: 'MESSAGE FLOW · SYSTEM OVERVIEW',
+  metro: 'ROUTE GRAPH · CONCEPTUAL VIEW'
 };
 
-const Projects = () => {
-  return (
-    <section id="projects" className="py-24 bg-transparent relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+function ArchitectureVisual({ project }: { project: PortfolioProject }) {
+  return <div className={`project-visual visual-${project.visualization}`} role="img" aria-label={`Conceptual architecture visualization for ${project.title}`}>
+    <div className="visual-topline"><span>{diagramTitles[project.visualization]}</span><span className="visual-status"><i /> SYSTEM MAP</span></div>
+    <div className="visual-flow" aria-hidden="true">
+      {project.architecture.slice(0, 4).map((step, index) => <React.Fragment key={step}>
+        <div className="flow-node"><small>0{index + 1}</small><span>{step}</span></div>
+        {index < Math.min(project.architecture.length, 4) - 1 && <span className="flow-arrow">→</span>}
+      </React.Fragment>)}
+    </div>
+    <div className="visual-foot"><span>{project.technologies.slice(0, 3).join('  /  ')}</span><span>CONCEPTUAL ARCHITECTURE VISUAL</span></div>
+  </div>;
+}
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-display font-bold mb-4"
-          >
-            Featured <span className="gradient-text">Projects</span>
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-text-muted max-w-2xl mx-auto"
-          >
-            A selection of my recent work, ranging from full-stack applications to 
-            specialized cloud infrastructure projects.
-          </motion.p>
-        </div>
+function CaseStudy({ project, onClose }: { project: PortfolioProject; onClose: () => void }) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButton.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'Tab' && panel.current) {
+        const focusable: HTMLElement[] = Array.from(panel.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [onClose]);
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
+  return <motion.div className="case-study-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <motion.section ref={panel} className="case-study" role="dialog" aria-modal="true" aria-labelledby="case-study-title" initial={{ opacity: 0, y: 18, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }}>
+      <button ref={closeButton} className="case-close" onClick={onClose} aria-label="Close case study"><X size={19} /></button>
+      <span className="section-kicker">PROJECT CASE STUDY</span>
+      <p className="project-category">{project.category}</p>
+      <h2 id="case-study-title">{project.title}</h2>
+      <p className="case-overview">{project.overview}</p>
+      <ArchitectureVisual project={project} />
+      <div className="case-columns">
+        <div><h3>System architecture</h3><ul>{project.architecture.map((item) => <li key={item}>{item}</li>)}</ul></div>
+        <div><h3>Implementation notes</h3><ul>{project.engineering.map((item) => <li key={item}>{item}</li>)}</ul></div>
       </div>
-    </section>
-  );
+      <div className="case-actions">
+        {project.github && <a className="button button-secondary" href={project.github} target="_blank" rel="noreferrer"><Github size={16} /> Source code <ArrowUpRight size={15} /></a>}
+        {project.demo && <a className="button button-primary" href={project.demo} target="_blank" rel="noreferrer">Open deployment <ArrowUpRight size={15} /></a>}
+      </div>
+    </motion.section>
+  </motion.div>;
+}
+
+const ProjectCard: React.FC<{ project: PortfolioProject; index: number; onOpen: (project: PortfolioProject) => void }> = ({ project, index, onOpen }) => {
+  return <motion.article className={`project-card ${index === 0 ? 'project-featured' : ''}`} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ delay: index * 0.08, duration: 0.45 }}>
+    <ArchitectureVisual project={project} />
+    <div className="project-card-content">
+      <div className="project-category">{project.category}</div>
+      <h3>{project.title}</h3>
+      <p className="project-description">{project.description}</p>
+      <ul className="project-highlights">{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+      <div className="project-tags">{project.technologies.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      <div className="project-actions">
+        {project.github ? <a href={project.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a> : <span className="source-pending">Repository unverified</span>}
+        {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Demo URL <ArrowUpRight size={15} /></a>}
+        <button onClick={() => onOpen(project)}>View case study <ArrowUpRight size={15} /></button>
+      </div>
+      {project.demoLabel && <p className="demo-note">{project.demoLabel}</p>}
+    </div>
+  </motion.article>;
 };
 
-export default Projects;
+export default function Projects() {
+  const [selected, setSelected] = useState<PortfolioProject | null>(null);
+  const closeStudy = useCallback(() => setSelected(null), []);
+  return <section id="projects" className="section projects-section">
+    <div className="section-shell">
+      <div className="section-heading">
+        <span className="section-kicker">SELECTED WORK · 2023—2026</span>
+        <h2>Projects built to <span>solve real problems.</span></h2>
+        <p>Full-stack products, workflow systems and algorithmic problem solving.</p>
+      </div>
+      <div className="projects-grid">{projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onOpen={setSelected} />)}</div>
+    </div>
+    <AnimatePresence>{selected && <CaseStudy project={selected} onClose={closeStudy} />}</AnimatePresence>
+  </section>;
+}

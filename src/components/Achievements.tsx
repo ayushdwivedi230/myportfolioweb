@@ -1,7 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { achievements } from '../data/achievements';
-import Tilt from './Tilt';
 
 const Achievements = () => {
   return (
@@ -13,15 +10,8 @@ const Achievements = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {achievements.map((item, i) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-            >
-              <Tilt className="glass p-10 rounded-3xl text-center group hover:border-primary/30 transition-all card-3d h-full">
+          {achievements.map((item) => (
+            <article key={item.id} className="glass p-10 rounded-3xl text-center group hover:border-primary/30 transition-all h-full">
                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
                   <item.icon className="text-primary" size={32} />
                 </div>
@@ -29,8 +19,7 @@ const Achievements = () => {
                 <p className="text-text-muted text-sm leading-relaxed">
                   {item.description}
                 </p>
-              </Tilt>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

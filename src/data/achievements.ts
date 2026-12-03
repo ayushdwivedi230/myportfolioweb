@@ -1,22 +1,33 @@
-import { Trophy, Star, Award, Code, Cloud, BrainCircuit } from 'lucide-react';
+import { Trophy, Code, Cloud, BrainCircuit } from 'lucide-react';
+import type { AchievementRecord } from '../types/portfolio';
 
-export const achievements = [
+export const achievements: AchievementRecord[] = [
   {
-    id: 1,
+    id: 'problem-solving',
     title: "Problem Solving",
-    description: "Solved over 100+ problems on major coding platforms, strengthening problem-solving and algorithmic thinking skills.",
+    date: 'Ongoing',
+    description: "Solved 200+ coding problems, strengthening algorithmic thinking and problem-solving fundamentals.",
     icon: Code
   },
   {
-    id: 2,
+    id: 'neural-ninjas',
+    title: "Neural Ninjas Hackathon",
+    date: 'Apr 2025',
+    description: "Awarded 2nd place at the Neural Ninjas Hackathon in April 2025.",
+    icon: Trophy
+  },
+  {
+    id: 'aws-workshop',
     title: "AWS Workshop",
-    description: "Participated in an AWS workshop, gaining practical knowledge of cloud computing and AWS services.",
+    date: 'Date not listed',
+    description: "Participated in an AWS workshop focused on cloud computing and AWS services.",
     icon: Cloud
   },
   {
-    id: 3,
+    id: 'ml-seminar',
     title: "Machine Learning Seminar",
-    description: "Attended a Machine Learning introductory seminar conducted by an industry expert, exploring core ML concepts and applications.",
+    date: 'Feb 2024',
+    description: "Attended a machine learning seminar in February 2024, exploring introductory concepts and applications.",
     icon: BrainCircuit
   }
 ];

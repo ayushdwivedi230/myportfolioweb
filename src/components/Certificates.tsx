@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { X, Maximize2 } from 'lucide-react';
 import { certificates } from '../data/certificates';
-import Tilt from './Tilt';
 
 const Certificates = () => {
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selectedImg && dialog && !dialog.open) dialog.showModal();
+    if (!selectedImg && dialog?.open) dialog.close();
+  }, [selectedImg]);
 
   return (
     <section id="certificates" className="py-24 bg-transparent">
@@ -19,17 +25,19 @@ const Certificates = () => {
           {certificates.map((cert, i) => (
             <motion.div
               key={cert.id}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              onClick={() => setSelectedImg(cert.image)}
             >
-              <Tilt className="group glass rounded-2xl overflow-hidden cursor-pointer card-3d h-full">
+              <article className="group glass rounded-2xl overflow-hidden h-full">
+                <button className="certificate-preview" type="button" aria-label={`Preview certificate: ${cert.title}`} onClick={() => setSelectedImg(cert.image)}>
                 <div className="relative h-48 overflow-hidden">
                   <img 
                     src={cert.image} 
-                    alt={cert.title} 
+                    alt={cert.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
@@ -37,44 +45,23 @@ const Certificates = () => {
                     <Maximize2 className="text-white" size={32} />
                   </div>
                 </div>
+                </button>
                 <div className="p-6">
                   <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">{cert.title}</h3>
-                  <p className="text-sm text-text-muted/70">{cert.org}</p>
+                  <p className="text-sm text-text-muted/70">{cert.issuer}</p>
+                  <p className="text-xs mt-2">{cert.date}</p>
+                  {cert.verificationUrl && <a className="certificate-verify" href={cert.verificationUrl} target="_blank" rel="noreferrer">Verify credential ↗</a>}
                 </div>
-              </Tilt>
+              </article>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedImg && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedImg(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-dark/90 backdrop-blur-md"
-          >
-            <button 
-              className="absolute top-10 right-10 text-white hover:text-primary transition-colors"
-              onClick={() => setSelectedImg(null)}
-            >
-              <X size={40} />
-            </button>
-            <motion.img
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              src={selectedImg}
-              alt="Certificate"
-              className="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <dialog ref={dialogRef} className="certificate-dialog" aria-label="Certificate preview" onCancel={() => setSelectedImg(null)} onClose={() => setSelectedImg(null)} onClick={(event) => { if (event.target === event.currentTarget) setSelectedImg(null); }}>
+        <button className="case-close certificate-close" type="button" aria-label="Close certificate preview" onClick={() => setSelectedImg(null)}><X size={19} /></button>
+        {selectedImg && <img src={selectedImg} alt="Certificate document preview" className="certificate-full-image" />}
+      </dialog>
     </section>
   );
 };

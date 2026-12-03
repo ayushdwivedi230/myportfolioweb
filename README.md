@@ -1,25 +1,27 @@
-# Ayush Dwivedi Portfolio
+# Ayush Dwivedi — Portfolio
 
-🚀 Personal portfolio website showcasing my projects, skills, and experience.
+Responsive React, TypeScript, Vite, and Tailwind portfolio featuring project case studies, a dual-row technology marquee, certificate previews, and a Formspree contact form.
 
-## 🔥 Features
-- Interactive UI with animations
-- Cursor-following character
-- Responsive design
-- Projects & training section
+## Development
 
-## 🛠 Tech Stack
-- React
-- TypeScript
-- Tailwind CSS
-- Vite
+```sh
+npm ci
+npm run dev
+```
 
-## 🌐 Live Demo
-(Add your Vercel link here)
+## Quality checks
 
-## 📄 Resume
-(Add your resume link here)
+```sh
+npm run lint
+npm test
+npm run e2e
+npm run build
+```
 
----
+Playwright requires Chromium. Install it with `npx playwright install chromium` if it is not already available. The contact form E2E test intercepts Formspree and does not send a real message.
 
-Built with ❤️ by Ayush Dwivedi
+## Deploying to Vercel
+
+Import this repository into Vercel. The existing Vite defaults use `npm run build` and `dist` as the output directory. Add `VITE_SITE_URL` in Vercel project settings with the production origin (for example, `https://portfolio.example`) so the build writes canonical, social image, sitemap, and robots URLs. No API secrets are required to build. The Formspree endpoint is already configured in `src/components/Contact.tsx`.
+
+The deployment hostname is not stored in this repository, so domain-specific SEO URLs are generated from `VITE_SITE_URL` at build time.

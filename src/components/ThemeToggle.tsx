@@ -1,43 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
-import { motion } from 'framer-motion';
-import Magnetic from './Magnetic';
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
-const ThemeToggle = () => {
+export default function ThemeToggle() {
   const [isLight, setIsLight] = useState(false);
-
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      setIsLight(true);
-      document.documentElement.classList.add('light');
-    }
+    const light = localStorage.getItem('theme') === 'light';
+    document.documentElement.classList.toggle('light', light);
+    setIsLight(light);
   }, []);
-
-  const toggleTheme = () => {
-    if (isLight) {
-      document.documentElement.classList.remove('light');
-      localStorage.setItem('theme', 'dark');
-      setIsLight(false);
-    } else {
-      document.documentElement.classList.add('light');
-      localStorage.setItem('theme', 'light');
-      setIsLight(true);
-    }
+  const toggle = () => {
+    const next = !isLight;
+    document.documentElement.classList.toggle('light', next);
+    localStorage.setItem('theme', next ? 'light' : 'dark');
+    setIsLight(next);
   };
-
-  return (
-    <Magnetic strength={0.3}>
-      <motion.button
-        onClick={toggleTheme}
-        whileTap={{ scale: 0.9 }}
-        className="p-2.5 glass rounded-xl text-primary hover:bg-primary hover:text-dark transition-all duration-300 flex items-center justify-center"
-        aria-label="Toggle Theme"
-      >
-        {isLight ? <Moon size={20} /> : <Sun size={20} />}
-      </motion.button>
-    </Magnetic>
-  );
-};
-
-export default ThemeToggle;
+  return <button type="button" className="theme-toggle" onClick={toggle} aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'} aria-pressed={isLight}>
+    {isLight ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+  </button>;
+}

@@ -1,110 +1,48 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
-import Magnetic from './Magnetic';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X, Download } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { navigation, personalInfo } from '../data/portfolio';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const links = navigation;
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const sections = links.map(({ href }) => document.querySelector(href)).filter((section): section is Element => Boolean(section));
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target.id) setActive(`#${visible.target.id}`);
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.2, 0.5] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Education', href: '#education' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Training', href: '#training' },
-    { name: 'Certificates', href: '#certificates' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const closeMenu = () => setOpen(false);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <Magnetic>
-          <motion.a 
-            href="#"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-2xl font-display font-bold gradient-text"
-          >
-            Hello
-          </motion.a>
-        </Magnetic>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link, i) => (
-            <Magnetic key={link.name} strength={0.2}>
-              <motion.a
-                href={link.href}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="text-sm font-medium text-slate-400 hover:text-primary transition-colors"
-              >
-                {link.name}
-              </motion.a>
-            </Magnetic>
-          ))}
-          <div className="flex items-center space-x-4 ml-4">
-            <ThemeToggle />
-            <Magnetic strength={0.3}>
-              <a href="https://github.com/ayushdwivedi230" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-primary transition-colors">
-                <Github size={20} />
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.3}>
-              <a href="https://www.linkedin.com/in/ayush-dwivedi-47b18225b/" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-primary transition-colors">
-                <Linkedin size={20} />
-              </a>
-            </Magnetic>
-          </div>
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="brand" href="#top" onClick={closeMenu} aria-label="Ayush Dwivedi, home">
+          <span className="brand-mark">AD</span><span>Ayush Dwivedi</span>
+        </a>
+        <div className="desktop-links">
+          {links.map((link) => <a key={link.href} className={active === link.href ? 'nav-link active' : 'nav-link'} href={link.href}>{link.label}</a>)}
         </div>
-
-        {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center space-x-4">
+        <div className="nav-actions">
           <ThemeToggle />
-          <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2">
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <a className="resume-link" href={personalInfo.resumePath} target="_blank" rel="noreferrer"><Download size={15} /> Resume</a>
+          <button className="mobile-menu-button" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</button>
         </div>
-      </div>
-
-      {/* Mobile Nav */}
+      </nav>
       <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-white/10 overflow-hidden"
-          >
-            <div className="px-6 py-8 flex flex-col space-y-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-slate-400 hover:text-primary transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
+        {open && <motion.div className="mobile-menu" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+          {links.map((link) => <a key={link.href} href={link.href} onClick={closeMenu}>{link.label}<span>↗</span></a>)}
+          <a className="mobile-resume" href={personalInfo.resumePath} target="_blank" rel="noreferrer" onClick={closeMenu}>View resume <Download size={16} /></a>
+        </motion.div>}
       </AnimatePresence>
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

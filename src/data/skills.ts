@@ -1,8 +1,33 @@
-export const skills = {
-  languages: ["C++", "Java", "Python", "JavaScript"],
-  frontend: ["HTML", "CSS", "React", "Tailwind"],
-  backend: ["Node.js", "Express.js"],
-  database: ["MongoDB", "PostgreSQL"],
-  cloud: ["AWS", "Docker", "Linux"],
-  tools: ["Git", "GitHub", "VS Code"]
-};
+import type { Technology } from '../types/portfolio';
+
+export const technologies: Technology[] = [
+  { name: 'C', category: 'Programming', icon: 'C', color: '#5c8dbc' },
+  { name: 'C++', category: 'Programming', icon: 'C++', color: '#649ad2' },
+  { name: 'Java', category: 'Programming', icon: 'Java', color: '#ed8b00' },
+  { name: 'Python', category: 'Programming', icon: 'Py', color: '#ffd343' },
+  { name: 'JavaScript', category: 'Programming', icon: 'JS', color: '#f7df1e' },
+  { name: 'TypeScript', category: 'Programming', icon: 'TS', color: '#3178c6' },
+  { name: 'SQL', category: 'Programming', icon: 'SQL', color: '#a895ff' },
+  { name: 'React', category: 'Frontend', icon: '⚛', color: '#61dafb' },
+  { name: 'HTML5', category: 'Frontend', icon: '5', color: '#e34f26' },
+  { name: 'CSS3', category: 'Frontend', icon: '3', color: '#1572b6' },
+  { name: 'Tailwind CSS', category: 'Frontend', icon: '≋', color: '#38bdf8' },
+  { name: 'Node.js', category: 'Backend', icon: 'node', color: '#5fa04e' },
+  { name: 'Express.js', category: 'Backend', icon: 'ex', color: '#9ca3af' },
+  { name: 'FastAPI', category: 'Backend', icon: 'API', color: '#009688' },
+  { name: 'REST APIs', category: 'Backend', icon: '↗', color: '#a895ff' },
+  { name: 'WebSockets', category: 'Backend', icon: '↔', color: '#7c5cff' },
+  { name: 'Drizzle ORM', category: 'Backend', icon: 'D', color: '#c5f74f' },
+  { name: 'Microsoft Agent Framework', category: 'Backend', icon: 'MA', color: '#6ba8ff' },
+  { name: 'Agentic AI', category: 'Backend', icon: 'AI', color: '#a895ff' },
+  { name: 'PostgreSQL', category: 'Databases', icon: 'PG', color: '#4169e1' },
+  { name: 'MySQL', category: 'Databases', icon: 'My', color: '#4479a1' },
+  { name: 'MongoDB', category: 'Databases', icon: 'M', color: '#47a248' },
+  { name: 'AWS', category: 'Cloud & DevOps', icon: 'aws', color: '#ff9900' },
+  { name: 'Microsoft Azure', category: 'Cloud & DevOps', icon: 'Az', color: '#0078d4' },
+  { name: 'Docker', category: 'Cloud & DevOps', icon: '◈', color: '#2496ed' },
+  { name: 'Render', category: 'Cloud & DevOps', icon: 'R', color: '#46e3b7' },
+  { name: 'Git', category: 'Tools', icon: '⌘', color: '#f05032' },
+  { name: 'GitHub', category: 'Tools', icon: 'GH', color: '#9ca3af' },
+  { name: 'VS Code', category: 'Tools', icon: 'VS', color: '#007acc' },
+];
