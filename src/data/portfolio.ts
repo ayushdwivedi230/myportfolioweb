@@ -12,11 +12,10 @@ export const personalInfo = {
 };
 
 export const navigation: NavigationLink[] = [
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
+  { label: 'Tech Stack', href: '#skills' },
+  { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
 

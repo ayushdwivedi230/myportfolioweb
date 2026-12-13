@@ -4,6 +4,15 @@ import type { IconType } from 'react-icons';
 import { SiC, SiCplusplus, SiOpenjdk, SiPython, SiJavascript, SiTypescript, SiReact, SiHtml5, SiCss, SiTailwindcss, SiNodedotjs, SiExpress, SiFastapi, SiPostgresql, SiMysql, SiMongodb, SiDocker, SiRender, SiGit, SiGithub } from 'react-icons/si';
 import { technologies } from '../data/skills';
 
+const capabilities = [
+  ['Frontend development', 'React and TypeScript interfaces', 'bookmytix'],
+  ['Backend development', 'Order validation and workflow state', 'fulfillment'],
+  ['Databases', 'PostgreSQL and persistent chat history', 'talko-chat'],
+  ['Cloud and DevOps', 'Docker, AWS and Azure coursework', null],
+  ['Computer science', 'Weighted graphs and shortest paths', null],
+  ['Developer tools', 'Git and GitHub Actions', 'bookmytix'],
+] as const;
+
 const rows = [technologies.slice(0, 13), technologies.slice(13)];
 const brandIcons: Record<string, IconType> = {
   C: SiC, 'C++': SiCplusplus, Java: SiOpenjdk, Python: SiPython, JavaScript: SiJavascript, TypeScript: SiTypescript,
@@ -28,7 +37,7 @@ export default function Skills() {
               {[0, 1].map((copy) => (
                 <div className="tech-group" key={copy} aria-hidden={copy === 1}>
                   {row.map((tech) => (
-                    <div className="tech-card" key={tech.name} title={tech.category}>
+                    <div className="tech-card" key={tech.name} title={tech.name + ' · ' + tech.category}>
                       <span className="tech-icon" style={{ color: tech.color }} aria-hidden="true">{brandIcons[tech.name] ? (() => { const Icon = brandIcons[tech.name]; return <Icon size={19} />; })() : tech.icon}</span>
                       <span>{tech.name}</span>
                     </div>
@@ -45,6 +54,9 @@ export default function Skills() {
             {paused ? 'Play motion' : 'Pause motion'}
           </button>
         </div>
+        <dl className="capabilities">{capabilities.map(([label, detail, project]) => <div key={label}>
+          <dt>{label}</dt><dd>{project ? <a href={'/work/' + project}>{detail}</a> : detail}</dd>
+        </div>)}</dl>
       </div>
     </section>
   );

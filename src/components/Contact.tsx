@@ -5,6 +5,7 @@ import { personalInfo } from '../data/portfolio';
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function Contact() {
+  const [copyStatus, setCopyStatus] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -31,7 +32,7 @@ export default function Contact() {
       <div className="section-shell">
         <div className="section-heading">
           <span className="section-kicker">Contact</span>
-          <h2 id="contact-title">Let’s start a <span>conversation</span></h2>
+          <h2 id="contact-title">Let’s build something <span>meaningful.</span></h2>
           <p>For software engineering opportunities, project conversations, or a quick hello.</p>
         </div>
         <div className="contact-layout">
@@ -39,7 +40,14 @@ export default function Contact() {
             <a className="contact-link" href={`mailto:${personalInfo.email}`}><Mail aria-hidden="true" /><span><small>Email</small>{personalInfo.email}</span></a>
             <a className="contact-link" href={personalInfo.github} target="_blank" rel="noreferrer"><Github aria-hidden="true" /><span><small>GitHub</small>ayushdwivedi230</span></a>
             <a className="contact-link" href={personalInfo.linkedin} target="_blank" rel="noreferrer"><Linkedin aria-hidden="true" /><span><small>LinkedIn</small>Ayush Dwivedi</span></a>
-            <p className="contact-fallback">If the form has trouble, email me directly at <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.</p>
+            <div className="case-actions">
+              <button className="button button-secondary" type="button" onClick={async () => {
+                try { await navigator.clipboard.writeText(personalInfo.email); setCopyStatus('Email copied.'); }
+                catch { setCopyStatus('Copy the email address from the link above.'); }
+              }}>Copy email</button>
+              <a className="button button-secondary" href={personalInfo.resumePath} target="_blank" rel="noreferrer">View résumé</a>
+            </div>
+            <p className="form-status" role="status">{copyStatus}</p>
           </div>
           <form className="contact-form" onSubmit={handleSubmit}>
             <label htmlFor="contact-name">Name</label>

@@ -35,8 +35,14 @@ export interface PortfolioProject {
   github?: string;
   demo?: string;
   demoLabel?: string;
+  screenshots?: { src: string; alt: string; caption: string; width?: number; height?: number; smallSrc?: string }[];
   overview: string;
   architecture: string[];
+  problem: string;
+  scope: string;
+  flow: string[];
+  validation: string;
+  takeaway: string;
   engineering: string[];
   visualization: 'booking' | 'orchestration' | 'chat' | 'metro';
 }

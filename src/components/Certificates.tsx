@@ -2,16 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, Maximize2 } from 'lucide-react';
 import { certificates } from '../data/certificates';
+import type { Certification } from '../types/portfolio';
 
 const Certificates = () => {
-  const [selectedImg, setSelectedImg] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Certification | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (selectedImg && dialog && !dialog.open) dialog.showModal();
-    if (!selectedImg && dialog?.open) dialog.close();
-  }, [selectedImg]);
+    if (selected && dialog && !dialog.open) dialog.showModal();
+    if (!selected && dialog?.open) dialog.close();
+  }, [selected]);
 
   return (
     <section id="certificates" className="py-24 bg-transparent">
@@ -31,7 +32,7 @@ const Certificates = () => {
               transition={{ delay: i * 0.1 }}
             >
               <article className="group glass rounded-2xl overflow-hidden h-full">
-                <button className="certificate-preview" type="button" aria-label={`Preview certificate: ${cert.title}`} onClick={() => setSelectedImg(cert.image)}>
+                <button className="certificate-preview" type="button" aria-label={`Preview certificate: ${cert.title}`} onClick={() => setSelected(cert)}>
                 <div className="relative h-48 overflow-hidden">
                   <img 
                     src={cert.image} 
@@ -58,9 +59,12 @@ const Certificates = () => {
         </div>
       </div>
 
-      <dialog ref={dialogRef} className="certificate-dialog" aria-label="Certificate preview" onCancel={() => setSelectedImg(null)} onClose={() => setSelectedImg(null)} onClick={(event) => { if (event.target === event.currentTarget) setSelectedImg(null); }}>
-        <button className="case-close certificate-close" type="button" aria-label="Close certificate preview" onClick={() => setSelectedImg(null)}><X size={19} /></button>
-        {selectedImg && <img src={selectedImg} alt="Certificate document preview" className="certificate-full-image" />}
+      <dialog ref={dialogRef} className="certificate-dialog" aria-label="Certificate preview" onCancel={() => setSelected(null)} onClose={() => setSelected(null)} onClick={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+        <button className="case-close certificate-close" type="button" aria-label="Close certificate preview" onClick={() => setSelected(null)}><X size={19} /></button>
+        {selected && <>
+          <img src={selected.image} alt={selected.alt} className="certificate-full-image" />
+          <a className="text-action" href={selected.image} download>Download certificate image</a>
+        </>}
       </dialog>
     </section>
   );

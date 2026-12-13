@@ -1,33 +1,45 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import ts from 'typescript';
 
-const siteUrl = process.env.VITE_SITE_URL?.trim().replace(/\/+$/, '');
 const output = path.resolve('dist');
-
-if (!siteUrl) {
-  console.warn('VITE_SITE_URL is unset; canonical, sitemap, and absolute social URLs are skipped.');
-  process.exit(0);
+const originSetting = process.env.VITE_SITE_URL?.trim();
+const origin = originSetting ? new URL(originSetting) : null;
+if (origin && (!['http:', 'https:'].includes(origin.protocol) || origin.href !== origin.origin + '/')) {
+  throw new Error('VITE_SITE_URL must be an HTTP(S) origin with no path, credentials, query or fragment.');
 }
-
-let parsed;
-try {
-  parsed = new URL(siteUrl);
-  if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('URL must use HTTP or HTTPS.');
-} catch (error) {
-  console.error(`Invalid VITE_SITE_URL: ${error instanceof Error ? error.message : String(error)}`);
-  process.exit(1);
-}
-
-const canonical = `${siteUrl}/`;
-const socialImage = `${siteUrl}/og-preview.png`;
+const base = origin?.origin;
 const indexPath = path.join(output, 'index.html');
-let html = await readFile(indexPath, 'utf8');
-html = html.replace('</head>', `    <link rel="canonical" href="${canonical}" />\n    </head>`);
-html = html.replace(/(<meta property="og:image" content=")[^"]+("\s*\/>)/, `$1${socialImage}$2`);
-html = html.replace(/(<meta name="twitter:image" content=")[^"]+("\s*\/>)/, `$1${socialImage}$2`);
-html = html.replace('"@type":"Person","name"', `"@type":"Person","url":"${canonical}","name"`);
-await writeFile(indexPath, html);
+const template = await readFile(indexPath, 'utf8');
+const projectSource = await readFile('src/data/projects.ts', 'utf8');
+const projectJS = ts.transpileModule(projectSource, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
+const { projects } = await import('data:text/javascript;base64,' + Buffer.from(projectJS).toString('base64'));
+const pages = [
+  ...projects.map(project => ({ route: '/work/' + project.id, title: project.title, description: project.description })),
+  { route: '/playground', title: 'Engineering Playground', description: 'Explore Dijkstra’s shortest-path algorithm, seat reservations, and order processing in interactive simulations.' },
+];
 
-const escapedCanonical = canonical.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapedCanonical}</loc></url></urlset>\n`);
-await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+function metadata(html, route, title, description) {
+  if (title) {
+    const escaped = escape(title + ' | Ayush Dwivedi');
+    html = html.replace(/<title>[^<]*<\/title>/, () => '<title>' + escaped + '</title>');
+    html = html.replace(/((?:og|twitter):title" content=")[^"]+/g, (_, prefix) => prefix + escaped);
+    html = html.replace(/(description" content=")[^"]+/g, (_, prefix) => prefix + escape(description));
+  }
+  if (!base) return html;
+  const canonical = base + route;
+  return html.replace('</head>', () => '<link rel="canonical" href="' + canonical + '" />\n<meta property="og:url" content="' + canonical + '" />\n</head>')
+    .replace(/((?:og|twitter):image" content=")\/og-preview.png/g, (_, prefix) => prefix + base + '/og-preview.png')
+    .replace('"@type":"Person","name"', () => '"@type":"Person","url":"' + base + '/","name"');
+}
+await writeFile(indexPath, metadata(template, '/'));
+await mkdir(path.join(output, 'work'), { recursive: true });
+for (const { route, title, description } of pages) {
+  await writeFile(path.join(output, route.slice(1) + '.html'), metadata(template, route, title, description));
+}
+if (base) {
+  const urls = ['/', ...pages.map(page => page.route)].map(route => '<url><loc>' + escape(base + route) + '</loc></url>').join('\n');
+  await writeFile(path.join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');
+  await writeFile(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + base + '/sitemap.xml\n');
+}
