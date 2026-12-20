@@ -44,7 +44,7 @@ export interface PortfolioProject {
   validation: string;
   takeaway: string;
   engineering: string[];
-  visualization: 'booking' | 'orchestration' | 'chat' | 'metro';
+  visualization: 'booking' | 'orchestration' | 'chat';
 }
 
 export interface EducationRecord {
@@ -60,7 +60,6 @@ export interface TrainingRecord {
   title: string;
   organization: string;
   period: string;
-  periodNote?: string;
   certificateId?: string;
   points: string[];
 }

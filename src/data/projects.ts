@@ -29,7 +29,7 @@ export const projects: PortfolioProject[] = [
     id: 'fulfillment',
     title: 'OrderFlow — E-Commerce Orchestrator',
     category: 'Backend Engineering · Workflow Automation',
-    description: 'A multi-agent order processing workflow that validates orders, reserves inventory, assesses fraud, calculates pricing, and coordinates dispatch.',
+    description: 'A multi-agent fulfillment workflow that validates orders, reserves stock, and screens for fraud before pricing and dispatch. Flagged orders go to review and release their stock reservation.',
     technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'TypeScript'],
     highlights: ['Sequential agent workflow', 'Fraud escalation and stock rollback', 'Typed shared order state', 'PostgreSQL / SQLite support'],
     github: 'https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR',
@@ -47,7 +47,7 @@ export const projects: PortfolioProject[] = [
     id: 'talko-chat',
     title: 'Talko Chat',
     category: 'Real-Time Full-Stack Development',
-    description: 'A real-time messaging app with authenticated sessions, WebSocket delivery, online presence, and persistent message history.',
+    description: 'A real-time messaging app with authenticated sessions and online presence. WebSockets deliver live updates, while PostgreSQL stores conversation history across sessions.',
     technologies: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Drizzle ORM', 'WebSockets'],
     highlights: ['JWT sign-up and login', 'WebSocket message delivery', 'Online presence indicators', 'Persistent message history'],
     github: 'https://github.com/ayushdwivedi230/TALKOCHATAPP1',
@@ -65,22 +65,5 @@ export const projects: PortfolioProject[] = [
     validation: 'The Render deployment served the sign-in page on desktop and mobile. Authenticated messaging and automated test coverage remain unverified.',
     takeaway: 'Persistent history and live delivery solve separate problems and need to agree when a client reconnects.',
     visualization: 'chat'
-  },
-  {
-    id: 'delhi-metro',
-    title: 'Delhi Metro Route Optimization',
-    category: 'Data Structures & Algorithms',
-    description: 'A graph based metro route planning project. Repository attribution and implementation details are awaiting confirmation.',
-    technologies: ['C++', 'Graphs', 'Shortest Paths'],
-    highlights: ['Metro network graph model', 'Shortest path problem', 'Algorithm focused implementation', 'Source repository not yet verified'],
-    overview: 'The requested portfolio project could not be matched to a repository under the supplied GitHub profile during this pass. This case study keeps the project visible without attributing unverified implementation details.',
-    architecture: ['Station nodes', 'Weighted connections', 'Route search', 'Path reconstruction'],
-    engineering: ['C++ implementation requested', 'Algorithm details require source confirmation', 'No fare or BFS/DFS claims included', 'Repository link will be added once identified'],
-    problem: 'Model stations and travel costs as a weighted graph so a route can be compared by total cost.',
-    scope: 'The source repository is unverified. The diagrams and playground use a sample network.',
-    flow: ['Each sample station is represented by a vertex.', 'Each connection has a nonnegative edge weight.', 'Dijkstra settles the reachable station with the smallest tentative cost.', 'Predecessor links reconstruct the cheapest route.'],
-    validation: 'The route algorithm for the separate educational demo has unit coverage. No project deployment or test suite has been confirmed.',
-    takeaway: 'The fastest route depends on edge weights. Changing those weights can change the result even when the network stays the same.',
-    visualization: 'metro'
   }
 ];

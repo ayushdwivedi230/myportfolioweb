@@ -17,7 +17,6 @@ export default function CaseStudy({ project }: { project: PortfolioProject }) {
       <div className="case-actions">
         {project.github && <a className="button button-primary" href={project.github} target="_blank" rel="noreferrer">Source repository</a>}
         {project.demo && <a className="button button-secondary" href={project.demo} target="_blank" rel="noreferrer">Open deployment</a>}
-        {project.visualization === 'metro' && <a className="button button-primary" href="/playground">Try the route visualizer</a>}
       </div>
       {project.demoLabel && <p className="case-note">{project.demoLabel}</p>}
       <ProjectVisual project={project} />

@@ -6,8 +6,8 @@ import { certificates } from './certificates';
 import { personalInfo, navigation, socialLinks } from './portfolio';
 
 describe('portfolio content', () => {
-  it('contains the four requested featured projects in order', () => {
-    expect(projects.map(({ id }) => id)).toEqual(['bookmytix', 'fulfillment', 'talko-chat', 'delhi-metro']);
+  it('contains the three featured projects in order', () => {
+    expect(projects.map(({ id }) => id)).toEqual(['bookmytix', 'fulfillment', 'talko-chat']);
   });
   it('keeps technologies unique and typed by category', () => {
     expect(new Set(technologies.map(({ name }) => name)).size).toBe(technologies.length);

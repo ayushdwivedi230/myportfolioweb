@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('work navigation, direct case study, diagram and résumé', async ({ page, request }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Explore work' }).click();
-  await expect(page.locator('#projects .work-item')).toHaveCount(4);
+  await expect(page.locator('#projects .work-item')).toHaveCount(3);
   await page.getByRole('link', { name: 'View case study for BookMyTix' }).click();
   await expect(page).toHaveURL(/work\/bookmytix$/);
   await page.reload();

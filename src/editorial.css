@@ -96,18 +96,19 @@ main:focus { outline: none; }
 .projects-section { background: none; }
 .work-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
 .work-heading p { margin: 0 0 .8rem; }
-.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 1.6rem; }
+.work-grid { display: grid; gap: 3.5rem; }
 .work-item { min-width: 0; border-top: 1px solid var(--border); padding-top: .8rem; }
-.work-booking, .work-metro { grid-column: 1/-1; display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(1rem,4vw,4rem); align-items: center; }
-.work-metro { grid-template-columns: 1fr 1.35fr; }
-.work-metro .work-art-link { grid-column: 2; grid-row: 1; }
+.work-item { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1rem,4vw,4rem); align-items: center; }
+.work-orchestration { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.work-orchestration .work-art-link { grid-column: 2; grid-row: 1; }
+.work-orchestration .work-copy { grid-column: 1; grid-row: 1; }
 .work-copy { padding: 1rem 0; }
 .work-copy h3 { font: 700 clamp(1.6rem,3vw,3rem)/1.02 var(--font-display); letter-spacing: -.05em; margin: .35em 0; }
 .work-copy > p:not(.section-kicker) { color: var(--muted); line-height: 1.6; }
 .project-art { --ink: #f8bcae; --paper: #331917; margin: 0; color: var(--ink); background: var(--paper); overflow: hidden; border: 1px solid #ffffff21; }
 .art-orchestration { --ink: #ffd184; --paper: #39291a; }
 .art-chat { --ink: #b7e6d2; --paper: #173630; }
-.art-metro { --ink: #f1db92; --paper: #262a26; }
+
 .project-art svg { display: block; width: 100%; background-image: linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px); background-size: 26px 26px; transition: transform .45s ease; }
 .project-art svg text { fill: currentColor; stroke: none; text-anchor: middle; font: 15px var(--font-mono); }
 .project-art .visual-fill { fill: var(--ink); }
@@ -129,7 +130,7 @@ main:focus { outline: none; }
 .focus-card, .training-card, .education-card, .contact-form, .contact-details, .contact-link, .tech-card { border-radius: 3px; }
 .focus-card p, .education-card p, .training-card ul, .contact-link span, .contact-form input, .contact-form textarea { font-size: 1rem; }
 .focus-card h3, .education-card h3, .training-head h3 { font-size: 1.2rem; }
-.education-topline, .training-date, .training-head p, .record-note, .contact-form label, .contact-fallback, .form-status { font-size: .875rem; }
+.education-topline, .training-date, .training-head p, .contact-form label, .contact-fallback, .form-status { font-size: .875rem; }
 .about-layout { grid-template-columns: 1fr 1.15fr; }
 .focus-card { background: transparent; border: 0; border-top: 1px solid var(--border); }
 #journey { background: var(--surface-soft); }
@@ -179,14 +180,14 @@ main:focus { outline: none; }
   .desktop-links, .resume-link { display: none; }
   .mobile-menu-button { display: grid; }
   .hero-content { gap: 2rem; }
-  .work-booking, .work-metro { gap: 1.5rem; }
+  .work-item { gap: 1.5rem; }
 }
 @media (max-width: 620px) {
-  .hero-content, .work-grid, .work-booking, .work-metro, .lab-layout, .about-layout, .case-detail-grid, .simulation-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-content, .work-item, .lab-layout, .about-layout, .case-detail-grid, .simulation-grid { grid-template-columns: minmax(0,1fr); }
   .hero-portrait-wrap { justify-self: start; }
   .portrait-frame { aspect-ratio: 1.2; }
   .work-heading { display: block; }
-  .work-metro .work-art-link { grid-column: auto; grid-row: auto; }
+  .work-orchestration .work-art-link, .work-orchestration .work-copy { grid-column: auto; grid-row: auto; }
   .work-grid { gap: 2rem; }
   .repo-list a { grid-template-columns: 1fr auto; }
   .repo-list strong { grid-column: 1/-1; }
@@ -233,3 +234,7 @@ main:focus { outline: none; }
 
 main > #playground.lab-preview p { color: var(--bg); }
 #certificates article p, #achievements article p { color: var(--muted); }
+.orderflow-art { --ink: #ffd1b7; --paper: #201916; }
+.orderflow-art svg { background: none; }
+.orderflow-art .orderflow-title { font: 700 32px var(--font-display); text-anchor: start; }
+.orderflow-art .orderflow-label { font-size: 13px; letter-spacing: .08em; text-anchor: end; }

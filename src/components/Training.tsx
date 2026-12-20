@@ -14,7 +14,6 @@ export default function Training() {
           {training.map((item) => <article className="training-card" key={item.title}>
             <div className="training-head"><div className="training-symbol"><Laptop aria-hidden="true" /></div><div><h3>{item.title}</h3><p>{item.organization}</p></div><div className="training-date"><CalendarDays size={15} aria-hidden="true" />{item.period}</div></div>
             <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            {item.periodNote && <p className="record-note">Date note: {item.periodNote}</p>}
           </article>)}
         </div>
       </div>
