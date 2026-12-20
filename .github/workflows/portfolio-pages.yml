@@ -19,8 +19,23 @@ jobs:
         id: pages
       - run: npm ci
       - run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          base = os.environ['BASE'].rstrip('/')
+          for path in pathlib.Path('src').rglob('*.ts*'):
+              source = path.read_text()
+              if path.name == 'App.tsx':
+                  source = source.replace('window.location.pathname', f'window.location.pathname.slice({len(base)})')
+                  source = source.replace('href="/', 'href="' + base + '/')
+              else:
+                  source = re.sub(r'''(["'`])/(?!/)(?=[a-zA-Z#"'`])''', lambda m: m[1] + base + '/', source)
+              path.write_text(source)
+          PY
           npx vite build --base="$BASE/"
           node scripts/generate-seo.mjs
+          for f in dist/work/*.html dist/playground.html; do
+            if [ -f "$f" ]; then mkdir -p "${f%.html}"; cp "$f" "${f%.html}/index.html"; fi
+          done
           cp dist/index.html dist/404.html
         env:
           BASE: ${{ steps.pages.outputs.base_path }}
