@@ -9,7 +9,6 @@ const illustrations = {
 };
 
 export default function ProjectVisual({ project }: { project: PortfolioProject }) {
-  if (project.visualization === 'orchestration') return <OrderFlowArtwork />;
   const screenshot = project.screenshots?.[0];
   const mobile = project.screenshots?.find(shot => shot.width && shot.width < 500);
   if (screenshot) return <figure className={'project-art project-browser art-' + project.visualization}>
@@ -18,11 +17,25 @@ export default function ProjectVisual({ project }: { project: PortfolioProject }
       <img src={screenshot.src} srcSet={screenshot.smallSrc ? screenshot.smallSrc + ' 720w, ' + screenshot.src + ' 1440w' : undefined} sizes="(max-width: 620px) 90vw, 70vw" alt={screenshot.alt} width={screenshot.width ?? 1440} height={screenshot.height ?? 900} loading="lazy" decoding="async" />
       {mobile && <img className="device-phone" src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} loading="lazy" decoding="async" />}
     </div>
-    <figcaption>Live application / {screenshot.caption}</figcaption>
+    <figcaption>Application screenshot / {screenshot.caption}</figcaption>
   </figure>;
+  if (project.visualization === 'orchestration') return <OrderFlowArtwork />;
+  if (project.visualization === 'agent') return <AgentIllustration />;
+  if (project.visualization === 'desktop') return null;
   return <figure className={'project-art art-' + project.visualization}>
     <svg viewBox="0 0 560 310" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">{illustrations[project.visualization]}</svg>
     <figcaption>{'Engineering illustration · ' + ({ booking: 'Seat selection', chat: 'Message delivery' }[project.visualization])}</figcaption>
+  </figure>;
+}
+
+function AgentIllustration() {
+  return <figure className="project-art art-agent">
+    <div className="agent-illustration">
+      <div className="agent-input"><span>Request</span><strong>Vegetarian · Punjabi · ₹400</strong></div>
+      <div className="agent-flow"><span>Plan</span><span>Search tools</span><span>Observe</span><span>Guardrails</span><span>Rank</span></div>
+      <div className="agent-output"><span>Response</span><strong>Explainable recommendations</strong><small>Diet and budget checked before ranking</small></div>
+    </div>
+    <figcaption>Architecture illustration · recommendation workflow</figcaption>
   </figure>;
 }
 

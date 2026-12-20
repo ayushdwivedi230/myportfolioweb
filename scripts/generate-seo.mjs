@@ -16,7 +16,7 @@ const projectJS = ts.transpileModule(projectSource, { compilerOptions: { module:
 const { projects } = await import('data:text/javascript;base64,' + Buffer.from(projectJS).toString('base64'));
 const pages = [
   ...projects.map(project => ({ route: '/work/' + project.id, title: project.title, description: project.description })),
-  { route: '/playground', title: 'Engineering Playground', description: 'Explore Dijkstra’s shortest-path algorithm, seat reservations, and order processing in interactive simulations.' },
+  { route: '/playground', title: 'Engineering Playground', description: 'Explore seat reservations and order processing in interactive simulations.' },
 ];
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

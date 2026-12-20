@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('work navigation, direct case study, diagram and résumé', async ({ page, request }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Explore work' }).click();
-  await expect(page.locator('#projects .work-item')).toHaveCount(3);
+  await expect(page.locator('#projects .work-item')).toHaveCount(5);
+  await expect(page.locator('#projects').getByRole('link', { name: 'Live demo for OrderFlow AI — E-Commerce Orchestrator' })).toHaveAttribute('href', 'https://ecommerce-frontend-jv3b.onrender.com/');
+  await expect(page.locator('#projects').getByRole('link', { name: 'GitHub repository for GigaAgent' })).toHaveAttribute('href', 'https://github.com/ayushdwivedi230/gigaagent');
   await page.getByRole('link', { name: 'View case study for BookMyTix' }).click();
   await expect(page).toHaveURL(/work\/bookmytix$/);
   await page.reload();
@@ -79,12 +81,9 @@ test('hero rotates roles and limits parallax to motion-enabled desktop', async (
   await expect(page.locator('.hero-portrait-subject')).toHaveCSS('translate', 'none');
 });
 
-test('playground calculates a path and runs example workflows', async ({ page }) => {
+test('playground runs example workflows', async ({ page }) => {
   await page.goto('/playground');
-  await page.getByRole('button', { name: 'Start exploration' }).click();
-  await expect(page.getByText(/Settled North Gate/)).toBeVisible();
-  await page.getByRole('button', { name: 'Show shortest path' }).click();
-  await expect(page.getByText(/Total cost: 12/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Workflow lab.' })).toBeVisible();
   await page.getByRole('button', { name: 'Buyer A' }).click();
   await page.getByRole('button', { name: 'Buyer B' }).click();
   await expect(page.getByText(/Buyer B was declined/)).toBeVisible();

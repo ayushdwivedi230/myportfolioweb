@@ -21,8 +21,8 @@ function Home() {
     <Hero />
     <Projects />
     <section id="playground" className="section lab-preview"><div className="section-shell lab-layout">
-      <div><span className="section-kicker">Engineering playground</span><h2>Find the<br />shortest path.</h2></div>
-      <div><p>Pick two stations on a sample network and watch Dijkstra’s algorithm find the cheapest route, one step at a time.</p><a className="button button-primary" href="/playground">Open the playground</a></div>
+      <div><span className="section-kicker">Engineering playground</span><h2>Explore<br />workflows.</h2></div>
+      <div><p>Experiment with seat reservations and order fulfillment. See how atomic reservations and inventory rollback work.</p><a className="button button-primary" href="/playground">Open the playground</a></div>
     </div></section>
     <About />
     <Skills />

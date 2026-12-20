@@ -9,7 +9,7 @@ const capabilities = [
   ['Backend development', 'Order validation and workflow state', 'fulfillment'],
   ['Databases', 'PostgreSQL and persistent chat history', 'talko-chat'],
   ['Cloud and DevOps', 'Docker, AWS and Azure coursework', null],
-  ['Computer science', 'Weighted graphs and shortest paths', null],
+  ['Computer science', 'Programming fundamentals and data structures', null],
   ['Developer tools', 'Git and GitHub Actions', 'bookmytix'],
 ] as const;
 
