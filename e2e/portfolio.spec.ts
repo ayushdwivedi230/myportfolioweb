@@ -21,9 +21,9 @@ test('command palette, persistent theme, and marquee', async ({ page }) => {
   await palette.getByRole('textbox').fill('theme');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
   await page.reload();
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
   await page.getByRole('button', { name: 'Pause motion' }).click();
   await expect(page.getByRole('button', { name: 'Play motion' })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -38,30 +38,45 @@ test('keyboard certificate preview and focus restoration', async ({ page }) => {
 });
 
 test('responsive layouts and screenshots', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Ayush.*Dwivedi/ })).toBeVisible();
-  for (const width of [360, 390, 768, 1024, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'width ' + width).toBeLessThanOrEqual(width);
-    if (width === 390 || width === 1440) {
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all([...document.images].map(image => {
-          image.loading = 'eager';
-          return image.decode().catch(() => {});
-        }));
-      });
-      await page.screenshot({ path: info.outputPath('portfolio-' + width + '.png'), fullPage: true });
+  const hero = page.getByRole('region', { name: /Ayush.*Dwivedi/ });
+  const portrait = hero.getByRole('img', { name: /Ayush Dwivedi.*arms crossed/ });
+  for (const theme of ['dark', 'light']) {
+    for (const width of [360, 390, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await portrait.evaluate(async (img: HTMLImageElement) => img.decode());
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), theme + ' at width ' + width).toBeLessThanOrEqual(width);
+      await expect(portrait).toHaveCSS('filter', 'none');
+      await expect(hero.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/assets/AyushDwivediCV.pdf');
+      await expect(hero.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+      await expect(hero.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
+      await page.evaluate(() => document.fonts.ready);
+      await hero.screenshot({ path: info.outputPath('hero-' + theme + '-' + width + '.png') });
     }
+    if (theme === 'dark') await page.getByRole('button', { name: /switch to light theme/i }).click();
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work' }).click();
   await expect(page).toHaveURL(/#projects$/);
   expect(errors).toEqual([]);
+});
+
+test('hero rotates roles and limits parallax to motion-enabled desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const stage = page.locator('.hero-portrait');
+  await stage.hover({ position: { x: 40, y: 40 } });
+  await expect.poll(() => stage.evaluate(el => el.style.getPropertyValue('--portrait-x'))).not.toBe('');
+  await expect(page.locator('.rotating-role')).toHaveText('Cloud Computing Enthusiast', { timeout: 6_000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.hero-portrait-subject')).toHaveCSS('translate', 'none');
 });
 
 test('playground calculates a path and runs example workflows', async ({ page }) => {

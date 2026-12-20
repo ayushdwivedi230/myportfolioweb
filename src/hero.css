@@ -1,0 +1,168 @@
+.hero-section {
+  position: relative;
+  overflow: clip;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.hero-content {
+  display: grid;
+  grid-template: "heading portrait" minmax(min-content, 1fr)
+                 "details portrait" minmax(min-content, 1fr) / minmax(0, 55fr) minmax(0, 45fr);
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100svh - 70px);
+  margin-inline: auto;
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-heading, .hero-details { position: relative; z-index: 1; }
+.hero-heading {
+  grid-area: heading;
+  align-self: end;
+  padding-top: clamp(2.6rem, 5vw, 5.5rem);
+  animation: hero-enter .55s ease-out both;
+}
+
+.hero-heading h1 {
+  margin: 0 0 .16em;
+  font: 700 clamp(4.25rem, 9.35vw, 10.25rem)/.9 var(--font-display);
+  letter-spacing: -.077em;
+  color: var(--text);
+}
+
+.hero-section .role-line {
+  min-height: 1.5em;
+  display: flex;
+  align-items: center;
+  font: 700 clamp(1.05rem, 2.25vw, 1.8rem)/1.35 var(--font-display);
+  letter-spacing: -.022em;
+}
+
+.hero-section .rotating-role { color: var(--accent); }
+.dark .hero-section .rotating-role { color: #ff784b; }
+
+.hero-details {
+  grid-area: details;
+  padding: clamp(.8rem, 1.4vw, 1.35rem) 1.25rem clamp(2.4rem, 5vw, 5.5rem) 0;
+  animation: hero-enter .55s .07s ease-out both;
+}
+
+.hero-intro {
+  max-width: 38rem;
+  margin: 0 0 clamp(1.3rem, 2.7vw, 2.35rem);
+  color: var(--muted);
+  font: 500 clamp(1rem, 1.45vw, 1.24rem)/1.55 var(--font-sans);
+}
+
+.hero-actions, .hero-socials { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.hero-actions .button {
+  padding: .7rem clamp(.85rem, 1.5vw, 1.45rem);
+  min-height: clamp(44px, 4.15vw, 57px);
+  border-radius: 5px;
+  font-size: clamp(.85rem, 1.22vw, 1.05rem);
+}
+.hero-actions .button svg { transition: transform .2s ease; }
+.hero-actions .button:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+.hero-socials { margin-top: clamp(.9rem, 2vw, 1.95rem); gap: 1rem; }
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  color: var(--text);
+  font-size: clamp(.86rem, 1.1vw, 1rem);
+}
+.hero-socials a:hover { color: var(--accent); }
+
+.hero-portrait {
+  grid-area: portrait;
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+  --portrait-x: 0;
+  --portrait-y: 0;
+}
+
+.hero-portrait-depth, .hero-portrait-subject {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-monogram {
+  position: absolute;
+  width: clamp(29rem, 42vw, 41rem);
+  left: -18%;
+  top: 48%;
+  transform: translateY(-50%);
+  color: var(--text);
+  opacity: .16;
+}
+
+.hero-monogram path { stroke-width: .13; animation: hero-stroke .95s .12s ease-out backwards; }
+.hero-arc {
+  position: absolute;
+  width: min(104%, 585px);
+  left: 6%;
+  top: 50%;
+  transform: translateY(-49%);
+  color: var(--accent);
+  opacity: .8;
+}
+.hero-arc path { stroke-width: 1; animation: hero-stroke .95s .22s ease-out backwards; }
+
+.hero-portrait-subject {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+
+.hero-portrait-subject img {
+  display: block;
+  width: min(158%, calc(100svh - 10px));
+  max-width: none;
+  height: auto;
+  margin-inline: -29%;
+  mask-image: linear-gradient(to bottom, #000 0 94%, transparent 100%);
+  animation: hero-enter .7s .05s ease-out both;
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-portrait-depth { translate: calc(var(--portrait-x) * -7px) calc(var(--portrait-y) * -5px); }
+  .hero-portrait-subject { translate: calc(var(--portrait-x) * 8px) calc(var(--portrait-y) * 5px); }
+  .hero-portrait-depth, .hero-portrait-subject { transition: translate .28s ease-out; }
+}
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template: "heading" auto "portrait" auto "details" auto / minmax(0, 1fr);
+    min-height: 0;
+    max-width: 39rem;
+  }
+  .hero-heading { padding-top: clamp(1.8rem, 5vw, 3rem); }
+  .hero-heading h1 { font-size: clamp(4rem, 13.5vw, 7rem); }
+  .hero-section .role-line { font-size: clamp(1.15rem, 4vw, 1.7rem); }
+  .hero-portrait { width: min(100%, 480px); aspect-ratio: 1; justify-self: center; }
+  .hero-portrait-subject img { width: min(108%, 475px); margin-inline: -4%; }
+  .hero-monogram { width: 94%; left: -4%; }
+  .hero-arc { width: 82%; left: 16%; }
+  .hero-details { padding: .9rem 0 2.75rem; }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-stroke {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-heading, .hero-details, .hero-portrait-subject img, .hero-monogram path, .hero-arc path { animation: none; }
+  .hero-actions .button svg { transition: none; }
+}
