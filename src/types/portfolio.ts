@@ -44,7 +44,7 @@ export interface PortfolioProject {
   validation: string;
   takeaway: string;
   engineering: string[];
-  visualization: 'booking' | 'orchestration' | 'chat';
+  visualization: 'booking' | 'orchestration' | 'chat' | 'desktop' | 'agent';
 }
 
 export interface EducationRecord {

@@ -21,7 +21,7 @@ export default function CaseStudy({ project }: { project: PortfolioProject }) {
       {project.demoLabel && <p className="case-note">{project.demoLabel}</p>}
       <ProjectVisual project={project} />
       {project.screenshots?.slice(1).some(shot => !shot.width || shot.width >= 500) && <div className="case-screenshots">{project.screenshots.slice(1).filter(shot => !shot.width || shot.width >= 500).map(shot => <figure className={'project-art art-' + project.visualization} key={shot.src}>
-        <img src={shot.src} alt={shot.alt} width={shot.width ?? 1440} height={shot.height ?? 900} loading="lazy" decoding="async" /><figcaption>Live application / {shot.caption}</figcaption>
+        <img src={shot.src} alt={shot.alt} width={shot.width ?? 1440} height={shot.height ?? 900} loading="lazy" decoding="async" /><figcaption>Application screenshot / {shot.caption}</figcaption>
       </figure>)}</div>}
       <div className="case-detail-grid">
         <section><h2>Problem & objectives</h2><p>{project.problem}</p></section>

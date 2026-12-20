@@ -17,7 +17,7 @@ export default function About() {
           <p>I’m Ayush, a Computer Science engineering student focused on full-stack development and cloud computing.</p>
         </div>
         <div className="about-layout">
-          <p className="about-narrative">I enjoy building useful web applications and understanding the systems behind them: how an interface connects to an API, how data stays consistent, and how an application can be deployed and maintained. My projects span ticket booking, order workflows, and real-time messaging. Alongside product development, I keep strengthening my programming and problem-solving fundamentals.</p>
+          <div className="about-story"><p className="about-narrative">I enjoy building useful web applications and understanding the systems behind them: how an interface connects to an API, how data stays consistent, and how an application can be deployed and maintained. My projects span ticket booking, order workflows, real-time messaging, desktop AI and recommendation agents. Alongside product development, I keep strengthening my programming and problem-solving fundamentals.</p><div className="systems-illustration" aria-label="Application layers: interface, API, database, and cloud"><div><Code2 size={20} aria-hidden="true" /><span>Interface</span></div><div><Server size={20} aria-hidden="true" /><span>API</span></div><div><Database size={20} aria-hidden="true" /><span>Data</span></div><div><Cloud size={20} aria-hidden="true" /><span>Cloud</span></div></div></div>
           <div className="focus-grid">{focus.map(({ icon: Icon, title, detail }) => <article className="focus-card" key={title}><Icon size={20} aria-hidden="true" /><h3>{title}</h3><p>{detail}</p></article>)}</div>
         </div>
       </div>
