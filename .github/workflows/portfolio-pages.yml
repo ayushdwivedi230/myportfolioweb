@@ -24,7 +24,6 @@ jobs:
           cp dist/index.html dist/404.html
         env:
           BASE: ${{ steps.pages.outputs.base_path }}
-          VITE_SITE_URL: https://ayushdwivedi.is-a.dev
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
