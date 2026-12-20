@@ -1,3 +1,4 @@
+import EngineeringDiagram from './EngineeringDiagram';
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import type { IconType } from 'react-icons';
@@ -9,7 +10,6 @@ const capabilities = [
   ['Backend development', 'Order validation and workflow state', 'fulfillment'],
   ['Databases', 'PostgreSQL and persistent chat history', 'talko-chat'],
   ['Cloud and DevOps', 'Docker, AWS and Azure coursework', null],
-  ['Computer science', 'Weighted graphs and shortest paths', null],
   ['Developer tools', 'Git and GitHub Actions', 'bookmytix'],
 ] as const;
 
@@ -31,6 +31,7 @@ export default function Skills() {
           <h2 id="skills-title">Technology <span>stack</span></h2>
           <p>A practical toolkit shaped by my projects, coursework, and current CV.</p>
         </div>
+        <EngineeringDiagram kind="technologies" />
         <div className={`tech-marquee${paused ? ' is-paused' : ''}`} tabIndex={0} aria-label="Continuously moving technology list. Focus this area to pause animation.">
           {rows.map((row, rowIndex) => (
             <div className={`tech-track track-${rowIndex + 1}`} key={rowIndex}>

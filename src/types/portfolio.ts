@@ -25,6 +25,15 @@ export interface Certification {
   verificationUrl?: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+  width?: number;
+  height?: number;
+  smallSrc?: string;
+}
+
 export interface PortfolioProject {
   id: string;
   title: string;
@@ -34,8 +43,8 @@ export interface PortfolioProject {
   highlights: string[];
   github?: string;
   demo?: string;
-  demoLabel?: string;
-  screenshots?: { src: string; alt: string; caption: string; width?: number; height?: number; smallSrc?: string }[];
+  download?: string;
+  screenshots: ProjectScreenshot[];
   overview: string;
   architecture: string[];
   problem: string;

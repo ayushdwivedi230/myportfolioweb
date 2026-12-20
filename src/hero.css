@@ -143,7 +143,7 @@
     max-width: 39rem;
   }
   .hero-heading { padding-top: clamp(1.8rem, 5vw, 3rem); }
-  .hero-heading h1 { font-size: clamp(4rem, 13.5vw, 7rem); }
+  .hero-heading h1 { font-size: clamp(46px, 13.5vw, 112px); }
   .hero-section .role-line { font-size: clamp(1.15rem, 4vw, 1.7rem); }
   .hero-portrait { width: min(100%, 480px); aspect-ratio: 1; justify-self: center; }
   .hero-portrait-subject img { width: min(108%, 475px); margin-inline: -4%; }

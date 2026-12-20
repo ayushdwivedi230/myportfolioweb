@@ -31,7 +31,6 @@ export default function CommandPalette({ toggleTheme }: { toggleTheme: () => voi
   const entries = [
     ...navigation.map(link => ({ ...link, href: '/' + link.href })),
     ...projects.map(item => ({ label: item.title, href: '/work/' + item.id })),
-    { label: 'Engineering Playground', href: '/playground' },
     { label: 'View résumé', href: personalInfo.resumePath, external: true },
     { label: 'Download résumé', href: personalInfo.resumePath, download: true },
     ...socialLinks.map(link => ({ ...link, external: true })),

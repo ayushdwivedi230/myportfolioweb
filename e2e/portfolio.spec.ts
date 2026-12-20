@@ -79,20 +79,28 @@ test('hero rotates roles and limits parallax to motion-enabled desktop', async (
   await expect(page.locator('.hero-portrait-subject')).toHaveCSS('translate', 'none');
 });
 
-test('playground calculates a path and runs example workflows', async ({ page }) => {
-  await page.goto('/playground');
-  await page.getByRole('button', { name: 'Start exploration' }).click();
-  await expect(page.getByText(/Settled North Gate/)).toBeVisible();
-  await page.getByRole('button', { name: 'Show shortest path' }).click();
-  await expect(page.getByText(/Total cost: 12/)).toBeVisible();
-  await page.getByRole('button', { name: 'Buyer A' }).click();
-  await page.getByRole('button', { name: 'Buyer B' }).click();
-  await expect(page.getByText(/Buyer B was declined/)).toBeVisible();
-  await page.getByLabel('Flag order for review').check();
-  await page.getByRole('button', { name: 'Start order' }).click();
-  await page.getByRole('button', { name: 'Run next stage' }).click();
-  await page.getByRole('button', { name: 'Run next stage' }).click();
-  await expect(page.getByText(/Inventory released/)).toBeVisible();
+test('featured projects expose verified actions and their screenshots load', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#projects .work-item');
+  for (const card of await cards.all()) {
+    await expect(card.getByRole('link', { name: /Live Demo/ })).toHaveAttribute('href', /^https:\/\//);
+    await expect(card.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+    for (const image of await card.getByRole('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((img: HTMLImageElement) => img.decode());
+    }
+  }
+  for (const repository of ['GigaAgent', 'LocalFood AI']) {
+    await expect(page.getByRole('link', { name: new RegExp(repository + ' on GitHub') })).toBeVisible();
+  }
+  await page.getByRole('link', { name: /View case study for Talko/ }).click();
+  await expect(page.getByRole('heading', { name: 'Talko Chat', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'Express domain services' }).click();
+  await expect(page.locator('#architecture-detail')).toContainText('Express validates requests');
+  for (const image of await page.locator('.project-browser img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+  }
 });
 
 test('contact submission reports mocked success', async ({ page }) => {

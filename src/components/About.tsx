@@ -1,3 +1,4 @@
+import EngineeringDiagram from './EngineeringDiagram';
 import { Code2, Cloud, Database, Server } from 'lucide-react';
 
 const focus = [
@@ -17,7 +18,7 @@ export default function About() {
           <p>I’m Ayush, a Computer Science engineering student focused on full-stack development and cloud computing.</p>
         </div>
         <div className="about-layout">
-          <p className="about-narrative">I enjoy building useful web applications and understanding the systems behind them: how an interface connects to an API, how data stays consistent, and how an application can be deployed and maintained. My projects span ticket booking, order workflows, and real-time messaging. Alongside product development, I keep strengthening my programming and problem-solving fundamentals.</p>
+          <div><p className="about-narrative">I enjoy building useful web applications and understanding the systems behind them: how an interface connects to an API, how data stays consistent, and how an application can be deployed and maintained. My projects span ticket booking, order workflows, and real-time messaging. Alongside product development, I keep strengthening my programming and problem-solving fundamentals.</p><EngineeringDiagram kind="architecture" /></div>
           <div className="focus-grid">{focus.map(({ icon: Icon, title, detail }) => <article className="focus-card" key={title}><Icon size={20} aria-hidden="true" /><h3>{title}</h3><p>{detail}</p></article>)}</div>
         </div>
       </div>

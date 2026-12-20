@@ -1,35 +1,53 @@
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-import OrderFlowArtwork from './OrderFlowArtwork';
-import type { PortfolioProject } from '../types/portfolio';
+import type { PortfolioProject, ProjectScreenshot } from '../types/portfolio';
 
-const illustrations = {
-  booking: <><rect x="65" y="40" width="430" height="230" rx="15" /><path d="M65 78h430M115 126q165-38 330 0" /><circle cx="87" cy="60" r="4" /><circle cx="104" cy="60" r="4" /><circle cx="121" cy="60" r="4" />
-    {Array.from({ length: 24 }, (_, i) => <rect key={i} className={i === 11 || i === 12 ? 'visual-fill' : ''} x={143 + i % 8 * 36} y={147 + Math.floor(i / 8) * 32} width="24" height="19" rx="4" />)}</>,
-  chat: <><rect x="91" y="48" width="320" height="214" rx="15" /><path d="M91 84h320M173 84v178" /><rect x="197" y="112" width="125" height="24" rx="8" /><rect className="visual-fill" x="250" y="151" width="125" height="24" rx="8" /><rect x="197" y="190" width="112" height="24" rx="8" /><rect className="visual-paper" x="365" y="95" width="113" height="193" rx="15" /><path d="M395 111h53M384 152h60m-45 31h60m-75 31h60" /></>,
-};
+export function Screenshot({ shot, className, sizes }: { shot: ProjectScreenshot; className?: string; sizes: string }) {
+  return <img className={className} src={shot.src} alt={shot.alt}
+    width={shot.width ?? 1440} height={shot.height ?? 900}
+    srcSet={shot.smallSrc ? shot.smallSrc + ' 720w, ' + shot.src + ' ' + (shot.width ?? 1440) + 'w' : undefined}
+    sizes={sizes} loading="lazy" decoding="async" />;
+}
 
-export default function ProjectVisual({ project }: { project: PortfolioProject }) {
-  if (project.visualization === 'orchestration') return <OrderFlowArtwork />;
-  const screenshot = project.screenshots?.[0];
-  const mobile = project.screenshots?.find(shot => shot.width && shot.width < 500);
-  if (screenshot) return <figure className={'project-art project-browser art-' + project.visualization}>
-    <div className="browser-top" aria-hidden="true"><span>● ● ●</span><span>{project.demo ? new URL(project.demo).hostname : project.title}</span></div>
-    <div className={mobile ? 'device-preview' : undefined}>
-      <img src={screenshot.src} srcSet={screenshot.smallSrc ? screenshot.smallSrc + ' 720w, ' + screenshot.src + ' 1440w' : undefined} sizes="(max-width: 620px) 90vw, 70vw" alt={screenshot.alt} width={screenshot.width ?? 1440} height={screenshot.height ?? 900} loading="lazy" decoding="async" />
-      {mobile && <img className="device-phone" src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} loading="lazy" decoding="async" />}
+export function ScreenshotFrame({ shot, title, theme, mobile, sizes }: {
+  shot: ProjectScreenshot;
+  title: string;
+  theme: string;
+  mobile?: ProjectScreenshot;
+  sizes: string;
+}) {
+  return <figure className={'project-art project-browser art-' + theme}>
+    <div className="browser-top" aria-hidden="true"><span className="browser-dots"><i /><i /><i /></span><span>{title}</span></div>
+    <div className={mobile ? 'device-preview' : 'browser-screen'}>
+      <Screenshot shot={shot} sizes={sizes} />
+      {mobile && <div className="device-phone"><Screenshot shot={mobile} sizes="(max-width: 620px) 23vw, 180px" /></div>}
     </div>
-    <figcaption>Live application / {screenshot.caption}</figcaption>
+    <figcaption>{shot.caption}{mobile && ' / ' + mobile.caption}</figcaption>
   </figure>;
-  return <figure className={'project-art art-' + project.visualization}>
-    <svg viewBox="0 0 560 310" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">{illustrations[project.visualization]}</svg>
-    <figcaption>{'Engineering illustration · ' + ({ booking: 'Seat selection', chat: 'Message delivery' }[project.visualization])}</figcaption>
-  </figure>;
+}
+
+export default function ProjectVisual({ project, fullWidth = false }: { project: PortfolioProject; fullWidth?: boolean }) {
+  const [cover, ...gallery] = project.screenshots;
+  const mobile = gallery.find(shot => (shot.width ?? 1440) < 500);
+  return <ScreenshotFrame shot={cover} title={project.title.split(' — ')[0]} theme={project.visualization} mobile={mobile}
+    sizes={fullWidth ? '(max-width: 1280px) 92vw, 1180px' : '(max-width: 620px) 92vw, (max-width: 1280px) 53vw, 680px'} />;
 }
 
 export function ArchitectureSteps({ project }: { project: PortfolioProject }) {
   const [index, setIndex] = useState(0);
   return <div className="architecture-steps">
-    <ol aria-label="Architecture stages">{project.architecture.map((step, i) => <li key={step}><button type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{String(i + 1).padStart(2, '0')}<span>{step}</span></button></li>)}</ol>
-    <p aria-live="polite">{project.flow[index]}</p>
+    <ol aria-label="Architecture stages">
+      {project.architecture.map((step, i) => <li key={step}>
+        <button type="button" aria-pressed={i === index} aria-controls="architecture-detail" onClick={() => setIndex(i)}>
+          <span className="section-kicker" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span>{step}</span>
+        </button>
+        {i < project.architecture.length - 1 && <span className="architecture-arrow" aria-hidden="true"><ArrowRight size={16} /><ArrowDown size={16} /></span>}
+      </li>)}
+    </ol>
+    <div id="architecture-detail" className="architecture-detail" aria-live="polite">
+      <strong>{project.architecture[index]}</strong>
+      <p>{project.flow[index]}</p>
+    </div>
   </div>;
 }
