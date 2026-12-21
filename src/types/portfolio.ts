@@ -76,7 +76,6 @@ export interface TrainingRecord {
 export interface AchievementRecord {
   id: string;
   title: string;
-  date: string;
   description: string;
   icon: LucideIcon;
 }

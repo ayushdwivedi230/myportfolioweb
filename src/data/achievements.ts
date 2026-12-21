@@ -1,33 +1,29 @@
-import { Trophy, Code, Cloud, BrainCircuit } from 'lucide-react';
+import { Cloud, Code, ShieldCheck, Trophy } from 'lucide-react';
 import type { AchievementRecord } from '../types/portfolio';
 
 export const achievements: AchievementRecord[] = [
   {
-    id: 'problem-solving',
-    title: "Problem Solving",
-    date: 'Ongoing',
-    description: "Solved 200+ coding problems, strengthening algorithmic thinking and problem-solving fundamentals.",
-    icon: Code
-  },
-  {
     id: 'neural-ninjas',
-    title: "Neural Ninjas Hackathon",
-    date: 'Apr 2025',
-    description: "Awarded 2nd place at the Neural Ninjas Hackathon in April 2025.",
-    icon: Trophy
+    title: 'Hackathon Runner-Up',
+    description: 'Secured 2nd place at the Neural Ninjas Hackathon in April 2025, demonstrating collaborative problem-solving and rapid application development.',
+    icon: Trophy,
   },
   {
-    id: 'aws-workshop',
-    title: "AWS Workshop",
-    date: 'Date not listed',
-    description: "Participated in an AWS workshop focused on cloud computing and AWS services.",
-    icon: Cloud
+    id: 'end-to-end-development',
+    title: 'End-to-End Application Development',
+    description: 'Built and deployed multiple full-stack applications, including a real-time messaging platform, a ticket booking system and an e-commerce order fulfillment orchestrator.',
+    icon: Code,
   },
   {
-    id: 'ml-seminar',
-    title: "Machine Learning Seminar",
-    date: 'Feb 2024',
-    description: "Attended a machine learning seminar in February 2024, exploring introductory concepts and applications.",
-    icon: BrainCircuit
-  }
+    id: 'cloud-infrastructure',
+    title: 'Cloud & Infrastructure Experience',
+    description: 'Gained hands-on experience with AWS, Microsoft Azure, Docker and Kubernetes through application deployments, cloud networking and infrastructure configuration.',
+    icon: Cloud,
+  },
+  {
+    id: 'software-quality-security',
+    title: 'Software Quality & Security',
+    description: 'Implemented authentication, API validation, automated testing, rate limiting and security improvements across full-stack projects.',
+    icon: ShieldCheck,
+  },
 ];
